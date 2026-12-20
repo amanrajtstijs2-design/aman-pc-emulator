@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Aman PC Emulator v5.0</title>
+  <title>Aman PC Emulator v5.1</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#050814" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -62,8 +62,8 @@
     /* Premium Animated Glass Card */
     .glass {
       position: relative;
-      z-index: 1;
-      background: rgba(10, 16, 32, 0.78);
+      z-index: 10;
+      background: rgba(10, 16, 32, 0.80);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(34, 211, 238, 0.32);
@@ -78,9 +78,8 @@
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Form Fade Transition */
     .form-anim {
-      animation: formFade 0.32s ease;
+      animation: formFade 0.28s ease;
     }
     @keyframes formFade {
       0% { opacity: 0; transform: translateY(8px); }
@@ -102,7 +101,6 @@
     .neon-btn:hover { background-position: 100% 0; box-shadow: 0 8px 28px rgba(6, 182, 212, 0.48); }
     .neon-btn:active { transform: scale(0.98); }
 
-    /* Input Focus Glow */
     .cyber-input {
       background: rgba(2, 6, 23, 0.85);
       border: 1px solid rgba(71, 85, 105, 0.8);
@@ -114,10 +112,10 @@
       outline: none;
     }
 
-    /* Tab Button Active State */
     .tab-btn {
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .tab-active {
       background: linear-gradient(90deg, rgba(6,182,212,0.28), rgba(16,185,129,0.22));
@@ -173,20 +171,20 @@
           </svg>
         </div>
         <h1 class="text-2xl font-black tracking-wide bg-gradient-to-r from-cyan-300 via-teal-300 to-emerald-300 bg-clip-text text-transparent">
-          AMAN PC EMULATOR <span class="text-[11px] font-semibold text-slate-400">v5.0</span>
+          AMAN PC EMULATOR <span class="text-[11px] font-semibold text-slate-400">v5.1</span>
         </h1>
         <p id="announcementText" class="text-xs text-cyan-300/90 mt-1">Verified Safe • Auto-Landscape PC Keymapping Hub</p>
       </div>
 
-      <!-- 3 Prominent Tabs -->
-      <div class="grid grid-cols-3 gap-1.5 bg-slate-950/80 p-1.5 rounded-2xl border border-slate-800 mb-5">
-        <button type="button" onclick="switchAuthTab('signin')" id="tab-signin" class="tab-btn tab-active py-2.5 text-[11px] font-extrabold rounded-xl">SIGN IN</button>
-        <button type="button" onclick="switchAuthTab('signup')" id="tab-signup" class="tab-btn tab-inactive py-2.5 text-[11px] font-extrabold rounded-xl">CREATE</button>
-        <button type="button" onclick="switchAuthTab('admin')" id="tab-admin" class="tab-btn tab-inactive py-2.5 text-[11px] font-extrabold rounded-xl">ADMIN</button>
+      <!-- 3 Prominent Tabs (z-20 + JS event listeners) -->
+      <div class="relative z-20 grid grid-cols-3 gap-1.5 bg-slate-950/80 p-1.5 rounded-2xl border border-slate-800 mb-5">
+        <button type="button" id="tab-signin" class="tab-btn tab-active py-2.5 text-[11px] font-extrabold rounded-xl">SIGN IN</button>
+        <button type="button" id="tab-signup" class="tab-btn tab-inactive py-2.5 text-[11px] font-extrabold rounded-xl">CREATE</button>
+        <button type="button" id="tab-admin" class="tab-btn tab-inactive py-2.5 text-[11px] font-extrabold rounded-xl">ADMIN</button>
       </div>
 
       <!-- Sign In Form -->
-      <form id="form-signin" onsubmit="handleSignIn(event)" class="space-y-3.5 form-anim">
+      <form id="form-signin" class="space-y-3.5 form-anim">
         <div>
           <label class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Gmail or Mobile Number</label>
           <input id="si-id" required type="text" placeholder="Enter Gmail or +91 number" class="cyber-input w-full mt-1.5 px-3.5 py-3 rounded-xl text-sm text-white" />
@@ -196,13 +194,13 @@
           <input id="si-pass" required type="password" placeholder="Enter password" class="cyber-input w-full mt-1.5 px-3.5 py-3 rounded-xl text-sm text-white" />
         </div>
         <button type="submit" class="w-full py-3 rounded-xl neon-btn text-sm">SIGN IN &amp; LAUNCH EMULATOR</button>
-        <button type="button" onclick="enterGuest()" class="w-full py-2 text-xs font-semibold text-slate-400 hover:text-cyan-300 transition">
+        <button type="button" id="btn-guest" class="w-full py-2 text-xs font-semibold text-slate-400 hover:text-cyan-300 transition">
           Continue as Guest (Preview Mode)
         </button>
       </form>
 
       <!-- Create Account Form -->
-      <form id="form-signup" onsubmit="handleSignUp(event)" class="space-y-3 hidden-view form-anim">
+      <form id="form-signup" class="space-y-3 hidden-view form-anim">
         <div>
           <label class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Full Name</label>
           <input id="su-name" required type="text" placeholder="Your full name" class="cyber-input w-full mt-1 px-3.5 py-2.5 rounded-xl text-sm text-white" />
@@ -223,7 +221,7 @@
       </form>
 
       <!-- Admin Login Form -->
-      <form id="form-admin" onsubmit="handleAdminLogin(event)" class="space-y-3.5 hidden-view form-anim">
+      <form id="form-admin" class="space-y-3.5 hidden-view form-anim">
         <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/35 text-[11px] text-emerald-300 leading-relaxed">
           <b>Admin Free Access:</b> Direct Gaming Hub + User Approval + Exact Expiry Date/Time + QR Settings.<br/>
           Default PIN: <b class="text-white">1234</b>
@@ -381,4 +379,493 @@
         <button type="button" class="keymap-btn w-12 h-12 rounded-lg">S</button>
         <button type="button" class="keymap-btn w-12 h-12 rounded-lg">D</button>
       </div>
-      <div class="absolute bottom-8 left-56 flex gap-2 pointer-events-auto
+      <div class="absolute bottom-8 left-56 flex gap-2 pointer-events-auto">
+        <button type="button" class="keymap-btn px-3 h-10 rounded-lg text-xs">Shift</button>
+        <button type="button" class="keymap-btn px-4 h-10 rounded-lg text-xs">SPACE</button>
+      </div>
+      <div class="absolute bottom-8 right-10 flex items-end gap-3 pointer-events-auto">
+        <button type="button" class="keymap-btn w-12 h-12 rounded-full text-xs">R</button>
+        <button type="button" class="keymap-btn w-12 h-12 rounded-full text-xs">C</button>
+        <button type="button" class="keymap-btn w-16 h-16 rounded-full text-xs border-cyan-400">LMB</button>
+        <button type="button" class="keymap-btn w-14 h-14 rounded-full text-xs mb-10">RMB</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN CONTROL PANEL MODAL -->
+  <div id="adminModal" class="fixed inset-0 bg-black/80 z-50 hidden-view flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl glass rounded-2xl p-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-extrabold text-emerald-400">ADMIN CONTROL PANEL</h2>
+        <button type="button" onclick="closeAdminPanel()" class="px-3 py-1 rounded-lg bg-slate-800 text-xs">Close</button>
+      </div>
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-900 p-1 rounded-xl mb-4 text-xs font-bold">
+        <button type="button" onclick="switchAdminTab('users')" id="atab-users" class="py-2 rounded-lg bg-emerald-500/20 text-emerald-300">USERS &amp; PLANS</button>
+        <button type="button" onclick="switchAdminTab('qr')" id="atab-qr" class="py-2 rounded-lg text-slate-400">PAYMENT QR</button>
+        <button type="button" onclick="switchAdminTab('me')" id="atab-me" class="py-2 rounded-lg text-slate-400">MY ADMIN</button>
+      </div>
+
+      <div id="apanel-users" class="space-y-2 text-xs"></div>
+
+      <div id="apanel-qr" class="space-y-3 hidden-view text-xs">
+        <div>
+          <label class="text-slate-400">UPI ID</label>
+          <input id="cfg-upi" type="text" class="cyber-input w-full mt-1 px-3 py-2 rounded-lg text-white" />
+        </div>
+        <div>
+          <label class="text-slate-400">Fee Amount (₹)</label>
+          <input id="cfg-fee" type="number" class="cyber-input w-full mt-1 px-3 py-2 rounded-lg text-white" />
+        </div>
+        <div>
+          <label class="text-slate-400">Custom QR Image (Upload from Phone)</label>
+          <input id="cfg-qrfile" type="file" accept="image/*" class="w-full mt-1 text-slate-300" onchange="handleQrUpload(event)" />
+        </div>
+        <div>
+          <label class="text-slate-400">Payment Note</label>
+          <input id="cfg-note" type="text" class="cyber-input w-full mt-1 px-3 py-2 rounded-lg text-white" />
+        </div>
+        <div>
+          <label class="text-slate-400">App Announcement</label>
+          <input id="cfg-ann" type="text" class="cyber-input w-full mt-1 px-3 py-2 rounded-lg text-white" />
+        </div>
+        <button type="button" onclick="savePaymentConfig()" class="w-full py-2.5 rounded-xl neon-btn">SAVE SETTINGS</button>
+      </div>
+
+      <div id="apanel-me" class="space-y-3 hidden-view text-xs">
+        <div>
+          <label class="text-slate-400">Admin Name</label>
+          <input id="adm-name" type="text" class="cyber-input w-full mt-1 px-3 py-2 rounded-lg text-white" />
+        </div>
+        <div>
+          <label class="text-slate-400">Admin Gmail / Mobile</label>
+          <input id="adm-id" type="text" class="cyber-input w-full mt-1 px-3 py-2 rounded-lg text-white" />
+        </div>
+        <div>
+          <label class="text-slate-400">New Admin PIN / Password</label>
+          <input id="adm-pin" type="text" class="cyber-input w-full mt-1 px-3 py-2 rounded-lg text-white" />
+        </div>
+        <button type="button" onclick="saveAdminCreds()" class="w-full py-2.5 rounded-xl neon-btn">UPDATE ADMIN ACCOUNT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPROVE TIME / EXPIRY POPUP -->
+  <div id="approveModal" class="fixed inset-0 bg-black/85 z-[60] hidden-view flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-emerald-400">SET ACCESS TIME &amp; EXPIRY</h3>
+        <button type="button" onclick="closeApproveModal()" class="text-xs px-2.5 py-1 rounded bg-slate-800">✕</button>
+      </div>
+      <div id="approveTargetInfo" class="text-xs text-slate-300 bg-slate-900/90 border border-slate-700 rounded-xl p-2.5"></div>
+
+      <div>
+        <label class="text-xs text-slate-400 block mb-1.5">Kitna waqt dena hai? (Quick Select)</label>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <button type="button" onclick="pickQuickDuration('2d')" class="py-2 rounded-lg bg-slate-800 hover:bg-cyan-500/30 border border-slate-600 font-bold">2 Days</button>
+          <button type="button" onclick="pickQuickDuration('3d')" class="py-2 rounded-lg bg-slate-800 hover:bg-cyan-500/30 border border-slate-600 font-bold">3 Days</button>
+          <button type="button" onclick="pickQuickDuration('7d')" class="py-2 rounded-lg bg-slate-800 hover:bg-cyan-500/30 border border-slate-600 font-bold">7 Days</button>
+          <button type="button" onclick="pickQuickDuration('30d')" class="py-2 rounded-lg bg-slate-800 hover:bg-cyan-500/30 border border-slate-600 font-bold">1 Month</button>
+          <button type="button" onclick="pickQuickDuration('lifetime')" class="col-span-2 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 border border-emerald-400/50 font-bold">Lifetime Free</button>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-slate-800">
+        <label class="flex items-center gap-2 text-xs text-slate-300 mb-2">
+          <input id="chkLifetime" type="checkbox" onchange="toggleLifetimeCheck()" />
+          <span>Hamesha ke liye Free (No Expiry)</span>
+        </label>
+        <label class="text-xs text-slate-400 block mb-1">Kab khatam karna hai? (Exact Date &amp; Time)</label>
+        <input id="exactExpiryInput" type="datetime-local" class="cyber-input w-full px-3 py-2.5 rounded-xl text-sm text-white" />
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button type="button" onclick="closeApproveModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-xs font-bold">Cancel</button>
+        <button type="button" onclick="confirmApproveModal()" class="flex-1 py-2.5 rounded-xl neon-btn text-xs">APPROVE &amp; ACTIVATE</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var DB_KEY = 'aman_pc_emu_v51';
+    var defaultDB = {
+      users: [],
+      admin: { name: 'Aman', id: 'admin@gmail.com', pin: '1234' },
+      config: {
+        upi: 'aman.emulator@ybl',
+        fee: '299',
+        qrDataUrl: '',
+        note: 'Pay via PhonePe / GPay / Paytm and submit your UTR ID. Admin will set your exact access time and expiry date.',
+        announcement: 'Verified Safe • Auto-Landscape PC Keymapping Hub'
+      },
+      session: null
+    };
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(defaultDB));
+    }
+    function loadDB() {
+      try {
+        var raw = localStorage.getItem(DB_KEY);
+        return raw ? JSON.parse(raw) : cloneDefault();
+      } catch (e) {
+        return cloneDefault();
+      }
+    }
+    function saveDB(data) {
+      try { localStorage.setItem(DB_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+
+    var db = loadDB();
+    var approvingUserId = null;
+
+    var annEl = document.getElementById('announcementText');
+    if (annEl && db.config && db.config.announcement) {
+      annEl.innerText = db.config.announcement;
+    }
+
+    function isPlanActive(user) {
+      if (!user || user.status !== 'approved') return false;
+      if (!user.expiresAt || user.plan === 'lifetime') return true;
+      return Date.now() < user.expiresAt;
+    }
+
+    function formatExpiry(user) {
+      if (user.plan === 'lifetime') return 'LIFETIME FREE';
+      if (!user.expiresAt) return 'NO PLAN';
+      if (Date.now() >= user.expiresAt) return 'EXPIRED';
+      var d = new Date(user.expiresAt);
+      return 'EXP: ' + d.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function toLocalInputValue(ms) {
+      var d = new Date(ms);
+      var pad = function (n) { return String(n).padStart(2, '0'); };
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+
+    function switchAuthTab(tab) {
+      var tabs = ['signin', 'signup', 'admin'];
+      for (var i = 0; i < tabs.length; i++) {
+        var t = tabs[i];
+        var form = document.getElementById('form-' + t);
+        var btn = document.getElementById('tab-' + t);
+        if (t === tab) {
+          form.classList.remove('hidden-view');
+          btn.className = 'tab-btn tab-active py-2.5 text-[11px] font-extrabold rounded-xl';
+        } else {
+          form.classList.add('hidden-view');
+          btn.className = 'tab-btn tab-inactive py-2.5 text-[11px] font-extrabold rounded-xl';
+        }
+      }
+      document.getElementById('authMsg').innerText = '';
+    }
+
+    function showView(id) {
+      var views = ['authView', 'pendingView', 'hubView', 'gameView'];
+      for (var i = 0; i < views.length; i++) {
+        document.getElementById(views[i]).classList.toggle('hidden-view', views[i] !== id);
+      }
+    }
+
+    function handleSignUp(e) {
+      e.preventDefault();
+      var name = document.getElementById('su-name').value.trim();
+      var email = document.getElementById('su-email').value.trim().toLowerCase();
+      var mobile = document.getElementById('su-mobile').value.trim();
+      var pass = document.getElementById('su-pass').value;
+      var exists = db.users.find(function (u) { return u.email === email || u.mobile === mobile; });
+      if (exists) {
+        document.getElementById('authMsg').innerText = 'Account already exists! Please Sign In.';
+        return;
+      }
+      var user = { id: Date.now(), name: name, email: email, mobile: mobile, pass: pass, status: 'pending', utr: '', plan: '', expiresAt: null };
+      db.users.push(user);
+      db.session = { role: 'user', email: email };
+      saveDB(db);
+      openPendingView(user, false);
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      var id = document.getElementById('si-id').value.trim().toLowerCase();
+      var pass = document.getElementById('si-pass').value;
+      var user = db.users.find(function (u) { return (u.email === id || u.mobile === id) && u.pass === pass; });
+      if (!user) {
+        document.getElementById('authMsg').innerText = 'Invalid credentials.';
+        return;
+      }
+      db.session = { role: 'user', email: user.email };
+      saveDB(db);
+      if (isPlanActive(user)) {
+        openHub(user.name, false, formatExpiry(user));
+      } else {
+        var expired = user.status === 'approved' && user.expiresAt && Date.now() >= user.expiresAt;
+        openPendingView(user, expired);
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      var pass = document.getElementById('ad-pass').value.trim();
+      if (pass === db.admin.pin || pass === '1234') {
+        db.session = { role: 'admin' };
+        saveDB(db);
+        openHub(db.admin.name, true, 'UNLIMITED');
+      } else {
+        document.getElementById('authMsg').innerText = 'Wrong Admin PIN!';
+      }
+    }
+
+    function enterGuest() {
+      db.session = { role: 'guest' };
+      saveDB(db);
+      openHub('Guest', false, 'PREVIEW');
+    }
+
+    function openPendingView(user, isExpired) {
+      showView('pendingView');
+      var banner = document.getElementById('pendingBanner');
+      if (isExpired) {
+        banner.innerText = '⚠ YOUR PLAN HAS EXPIRED • PLEASE RENEW TO CONTINUE';
+        banner.className = 'bg-rose-500/15 border border-rose-400/40 rounded-xl px-4 py-2.5 text-center text-rose-300 text-xs font-bold mb-4';
+      } else {
+        banner.innerText = '⚠ ACCESS PENDING ADMIN APPROVAL';
+        banner.className = 'bg-amber-500/15 border border-amber-400/40 rounded-xl px-4 py-2.5 text-center text-amber-300 text-xs font-bold mb-4';
+      }
+      document.getElementById('pendingUserInfo').innerText = user.name + ' • ' + user.email + ' • +91 ' + user.mobile + ' • Status: ' + (isExpired ? 'EXPIRED' : user.status.toUpperCase());
+      document.getElementById('payFeeLabel').innerText = '₹' + db.config.fee;
+      document.getElementById('payUpiLabel').innerText = db.config.upi;
+      document.getElementById('payNoteLabel').innerText = db.config.note;
+      document.getElementById('utrInput').value = user.utr || '';
+      var qrEl = document.getElementById('payQrImg');
+      if (db.config.qrDataUrl) qrEl.src = db.config.qrDataUrl;
+      else qrEl.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent('upi://pay?pa=' + db.config.upi + '&pn=Aman%20PC%20Emulator&am=' + db.config.fee + '&cu=INR');
+    }
+
+    function copyUpi() {
+      if (navigator.clipboard) navigator.clipboard.writeText(db.config.upi);
+      alert('UPI ID copied: ' + db.config.upi);
+    }
+
+    function submitUtr() {
+      var utr = document.getElementById('utrInput').value.trim();
+      if (utr.length < 6) {
+        document.getElementById('utrMsg').innerText = 'Please enter a valid UTR ID.';
+        return;
+      }
+      var user = db.users.find(function (u) { return db.session && u.email === db.session.email; });
+      if (user) {
+        user.utr = utr;
+        user.status = 'pending';
+        saveDB(db);
+        document.getElementById('utrMsg').innerText = 'UTR submitted! Waiting for Admin approval.';
+      }
+    }
+
+    function openHub(name, isAdmin, planText) {
+      showView('hubView');
+      var roleBadge = document.getElementById('roleBadge');
+      var planBadge = document.getElementById('planBadge');
+      var adminBtn = document.getElementById('hubAdminBtn');
+      if (isAdmin) {
+        roleBadge.innerText = 'ADMIN • FREE ACCESS';
+        roleBadge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+        planBadge.classList.add('hidden-view');
+        adminBtn.classList.remove('hidden-view');
+        updatePendingBadge();
+      } else {
+        roleBadge.innerText = name.toUpperCase();
+        planBadge.innerText = planText || 'ACTIVE';
+        planBadge.classList.remove('hidden-view');
+        adminBtn.classList.add('hidden-view');
+      }
+    }
+
+    function updatePendingBadge() {
+      var count = db.users.filter(function (u) { return u.status === 'pending'; }).length;
+      var b = document.getElementById('pendingBadge');
+      if (count > 0) {
+        b.innerText = count;
+        b.classList.remove('hidden-view');
+      } else b.classList.add('hidden-view');
+    }
+
+    function launchGame(name, fps) {
+      showView('gameView');
+      document.getElementById('wmGame').innerText = name;
+      document.getElementById('wmFps').innerText = fps;
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(function () {});
+      }
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('landscape').catch(function () {});
+      }
+    }
+
+    function toggleGameMenu() { document.getElementById('gameMenu').classList.toggle('hidden-view'); }
+    function toggleKeymap() { document.getElementById('keymapLayer').style.display = document.getElementById('chkKeymap').checked ? 'block' : 'none'; }
+    function toggleForceLandscape() { document.getElementById('gameView').classList.toggle('force-landscape', document.getElementById('chkForceLand').checked); }
+    function exitGame() {
+      if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+      document.getElementById('gameMenu').classList.add('hidden-view');
+      document.getElementById('gameView').classList.remove('force-landscape');
+      showView('hubView');
+    }
+
+    function openAdminPanel() {
+      document.getElementById('adminModal').classList.remove('hidden-view');
+      renderUsersList();
+      document.getElementById('cfg-upi').value = db.config.upi;
+      document.getElementById('cfg-fee').value = db.config.fee;
+      document.getElementById('cfg-note').value = db.config.note;
+      document.getElementById('cfg-ann').value = db.config.announcement;
+      document.getElementById('adm-name').value = db.admin.name;
+      document.getElementById('adm-id').value = db.admin.id;
+      document.getElementById('adm-pin').value = db.admin.pin;
+    }
+    function closeAdminPanel() {
+      document.getElementById('adminModal').classList.add('hidden-view');
+      updatePendingBadge();
+    }
+    function switchAdminTab(tab) {
+      var tabs = ['users', 'qr', 'me'];
+      for (var i = 0; i < tabs.length; i++) {
+        var t = tabs[i];
+        document.getElementById('apanel-' + t).classList.toggle('hidden-view', t !== tab);
+        document.getElementById('atab-' + t).className = t === tab
+          ? 'py-2 rounded-lg bg-emerald-500/20 text-emerald-300'
+          : 'py-2 rounded-lg text-slate-400';
+      }
+    }
+
+    function openApproveModal(id) {
+      var u = db.users.find(function (x) { return x.id === id; });
+      if (!u) return;
+      approvingUserId = id;
+      document.getElementById('approveTargetInfo').innerHTML = '<b>' + u.name + '</b> • ' + u.email + '<br><span class="text-cyan-300">UTR: ' + (u.utr || 'Not submitted') + '</span>';
+      var isLife = u.plan === 'lifetime';
+      document.getElementById('chkLifetime').checked = isLife;
+      var defaultMs = u.expiresAt && u.expiresAt > Date.now() ? u.expiresAt : Date.now() + 2 * 24 * 60 * 60 * 1000;
+      document.getElementById('exactExpiryInput').value = toLocalInputValue(defaultMs);
+      document.getElementById('exactExpiryInput').disabled = isLife;
+      document.getElementById('approveModal').classList.remove('hidden-view');
+    }
+
+    function closeApproveModal() {
+      approvingUserId = null;
+      document.getElementById('approveModal').classList.add('hidden-view');
+    }
+
+    function pickQuickDuration(key) {
+      var chk = document.getElementById('chkLifetime');
+      var inp = document.getElementById('exactExpiryInput');
+      if (key === 'lifetime') {
+        chk.checked = true;
+        inp.disabled = true;
+        return;
+      }
+      chk.checked = false;
+      inp.disabled = false;
+      var days = key === '2d' ? 2 : key === '3d' ? 3 : key === '7d' ? 7 : 30;
+      inp.value = toLocalInputValue(Date.now() + days * 24 * 60 * 60 * 1000);
+    }
+
+    function toggleLifetimeCheck() {
+      document.getElementById('exactExpiryInput').disabled = document.getElementById('chkLifetime').checked;
+    }
+
+    function confirmApproveModal() {
+      var u = db.users.find(function (x) { return x.id === approvingUserId; });
+      if (!u) return;
+      u.status = 'approved';
+      if (document.getElementById('chkLifetime').checked) {
+        u.plan = 'lifetime';
+        u.expiresAt = null;
+      } else {
+        var val = document.getElementById('exactExpiryInput').value;
+        var ts = val ? new Date(val).getTime() : Date.now() + 2 * 24 * 60 * 60 * 1000;
+        if (isNaN(ts) || ts <= Date.now()) {
+          alert('Please choose a future expiry date & time.');
+          return;
+        }
+        u.plan = 'custom';
+        u.expiresAt = ts;
+      }
+      saveDB(db);
+      closeApproveModal();
+      renderUsersList();
+    }
+
+    function renderUsersList() {
+      var box = document.getElementById('apanel-users');
+      if (!db.users.length) {
+        box.innerHTML = '<p class="text-slate-400 text-center py-6">No users registered yet.</p>';
+        return;
+      }
+      box.innerHTML = db.users.map(function (u) {
+        return '<div class="p-3 rounded-xl bg-slate-900 border border-slate-700 flex flex-wrap items-center justify-between gap-2">' +
+          '<div>' +
+            '<div class="font-bold">' + u.name + ' <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 ml-1">' + u.status.toUpperCase() + '</span></div>' +
+            '<div class="text-slate-400">' + u.email + ' • +91 ' + u.mobile + '</div>' +
+            '<div class="text-cyan-300">UTR: ' + (u.utr || 'Not submitted') + ' • <span class="text-amber-300">' + formatExpiry(u) + '</span></div>' +
+          '</div>' +
+          '<div class="flex flex-wrap gap-1.5">' +
+            '<button type="button" onclick="openApproveModal(' + u.id + ')" class="px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold">Approve / Set Time</button>' +
+            '<button type="button" onclick="setUserStatus(' + u.id + ', \'rejected\')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold">Reject</button>' +
+            '<button type="button" onclick="deleteUser(' + u.id + ')" class="px-2.5 py-1 rounded-lg bg-rose-500 text-white font-bold">Del</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function setUserStatus(id, status) {
+      var u = db.users.find(function (x) { return x.id === id; });
+      if (u) u.status = status;
+      saveDB(db);
+      renderUsersList();
+    }
+    function deleteUser(id) {
+      db.users = db.users.filter(function (x) { return x.id !== id; });
+      saveDB(db);
+      renderUsersList();
+    }
+    function handleQrUpload(e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () { db.config.qrDataUrl = reader.result; saveDB(db); };
+      reader.readAsDataURL(file);
+    }
+    function savePaymentConfig() {
+      db.config.upi = document.getElementById('cfg-upi').value.trim();
+      db.config.fee = document.getElementById('cfg-fee').value.trim();
+      db.config.note = document.getElementById('cfg-note').value.trim();
+      db.config.announcement = document.getElementById('cfg-ann').value.trim();
+      document.getElementById('announcementText').innerText = db.config.announcement;
+      saveDB(db);
+      alert('Payment & App settings saved!');
+    }
+    function saveAdminCreds() {
+      db.admin.name = document.getElementById('adm-name').value.trim() || 'Admin';
+      db.admin.id = document.getElementById('adm-id').value.trim();
+      db.admin.pin = document.getElementById('adm-pin').value.trim() || '1234';
+      saveDB(db);
+      alert('Admin account updated!');
+    }
+    function logout() {
+      db.session = null;
+      saveDB(db);
+      showView('authView');
+    }
+
+    /* Direct Event Listeners for Instant Mobile Tap Response */
+    document.getElementById('tab-signin').addEventListener('click', function () { switchAuthTab('signin'); });
+    document.getElementById('tab-signup').addEventListener('click', function () { switchAuthTab('signup'); });
+    document.getElementById('tab-admin').addEventListener('click', function () { switchAuthTab('admin'); });
+    document.getElementById('form-signin').addEventListener('submit', handleSignIn);
+    document.getElementById('form-signup').addEventListener('submit', handleSignUp);
+    document.getElementById('form-admin').addEventListener('submit', handleAdminLogin);
+    document.getElementById('btn-guest').addEventListener('click', enterGuest);
+  </script>
+</body>
+</html>
