@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aman PC Emulator v4.4</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b0f19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #070b14;
+      color: #e2e8f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .cyber-bg {
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-color: #070b14;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.12);
+    }
+    .neon-btn {
+      background: linear-gradient(90deg, #06b6d4, #10b981);
+      color: #031318;
+      font-weight: 700;
+    }
+    .neon-btn:hover { filter: brightness(1.1); }
+    .hidden-view { display: none !important; }
+    .keymap-btn {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #fff;
+      font-weight: 700;
+      user-select: none;
+      backdrop-filter: blur(4px);
+    }
+    .keymap-btn:active { background: rgba(34, 211, 238, 0.5); border-color: #22d3ee; }
+    @media (orientation: portrait) {
+      .force-landscape {
+        transform: rotate(90deg);
+        transform-origin: center center;
+        width: 100vh !important;
+        height: 100vw !important;
+        position: fixed !important;
+        top: 50%;
+        left: 50%;
+        margin-top: -50vw;
+        margin-left: -50vh;
+      }
+    }
+  </style>
+</head>
+<body class="cyber-bg">
+
+  <!-- AUTH VIEW -->
+  <div id="authView" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass rounded-2xl p-6">
+      <div class="text-center mb-5">
+        <h1 class="text-2xl font-extrabold tracking-wide bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+          AMAN PC EMULATOR <span class="text-xs text-slate-400 font-normal">v4.4</span>
+        </h1>
+        <p id="announcementText" class="text-xs text-cyan-300/90 mt-1">Verified Safe • Auto-Landscape PC Keymapping Hub</p>
+      </div>
+
+      <!-- 3 Prominent Tabs -->
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-700/60 mb-5">
+        <button onclick="switchAuthTab('signin')" id="tab-signin" class="py-2 text-xs font-bold rounded-lg transition bg-cyan-500/20 text-cyan-300 border border-cyan-400/50">SIGN IN</button>
+        <button onclick="switchAuthTab('signup')" id="tab-signup" class="py-2 text-xs font-bold rounded-lg transition text-slate-400">CREATE ACCOUNT</button>
+        <button onclick="switchAuthTab('admin')" id="tab-admin" class="py-2 text-xs font-bold rounded-lg transition text-slate-400">ADMIN LOGIN</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="form-signin" onsubmit="handleSignIn(event)" class="space-y-3">
+        <div>
+          <label class="text-xs text-slate-400">Gmail or Mobile Number</label>
+          <input id="si-id" required type="text" placeholder="Enter Gmail or +91 number" class="w-full mt-1 px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-sm focus:border-cyan-400 outline-none" />
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Password</label>
+          <input id="si-pass" required type="password" placeholder="Enter password" class="w-full mt-1 px-3 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-sm focus:border-cyan-400 outline-none" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-lg neon-btn text-sm">SIGN IN &amp; LAUNCH EMULATOR</button>
+        <button type="button" onclick="enterGuest()" class="w-full py-2 text-xs text-slate-400 hover:text-cyan-300">Continue as Guest (Preview)</button>
+      </form>
+
+      <!-- Create Account Form -->
+      <form id="form-signup" onsubmit="handleSignUp(event)" class="space-y-3 hidden-view">
+        <div>
+          <label class="text-xs text-slate-400">Full Name</label>
+          <input id="su-name" required type="text" placeholder="Your full name" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm focus:border-cyan-400 outline-none" />
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Gmail Address</label>
+          <input id="su-email" required type="email" placeholder="name@gmail.com" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm focus:border-cyan-400 outline-none" />
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Mobile Number (+91)</label>
+          <input id="su-mobile" required type="tel" pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm focus:border-cyan-400 outline-none" />
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Password</label>
+          <input id="su-pass" required type="password" placeholder="Create password" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm focus:border-cyan-400 outline-none" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-lg neon-btn text-sm">CREATE ACCOUNT &amp; VERIFY</button>
+      </form>
+
+      <!-- Admin Login Form -->
+      <form id="form-admin" onsubmit="handleAdminLogin(event)" class="space-y-3 hidden-view">
+        <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-400/30 text-[11px] text-emerald-300">
+          Admin Free Access: Direct Gaming Hub + User Approval + Exact Expiry Time + QR Settings. Default PIN: <b>1234</b>
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Admin Gmail / Mobile</label>
+          <input id="ad-id" type="text" placeholder="Optional if using PIN" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm focus:border-emerald-400 outline-none" />
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Admin Password / PIN</label>
+          <input id="ad-pass" required type="password" placeholder="Enter PIN (default: 1234)" class="w-full mt-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm focus:border-emerald-400 outline-none" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-bold text-sm">LOGIN AS ADMIN (FREE ACCESS)</button>
+      </form>
+
+      <div id="authMsg" class="mt-3 text-center text-xs text-rose-400 min-h-[16px]"></div>
+      <div class="mt-4 pt-3 border-t border-slate-800 text-center">
+        <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+          ✓ VERIFIED SAFE • ANTI-CHEAT GUARD
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PENDING / EXPIRED PAYMENT QR VIEW -->
+  <div id="pendingView" class="min-h-screen flex items-center justify-center p-4 hidden-view">
+    <div class="w-full max-w-2xl glass rounded-2xl p-6">
+      <div id="pendingBanner" class="bg-amber-500/15 border border-amber-400/40 rounded-xl px-4 py-2.5 text-center text-amber-300 text-xs font-bold mb-4">
+        ⚠ ACCESS PENDING ADMIN APPROVAL
+      </div>
+      <div id="pendingUserInfo" class="text-center text-xs text-slate-300 mb-5"></div>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-4 text-center">
+          <p class="text-xs font-bold text-cyan-300 mb-2">STEP 1: PAY ACCESS FEE (<span id="payFeeLabel">₹299</span>)</p>
+          <img id="payQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=aman.emulator@ybl&pn=Aman%20PC%20Emulator&am=299&cu=INR" alt="UPI QR" class="w-44 h-44 mx-auto rounded-lg bg-white p-2" />
+          <p class="text-[11px] text-slate-400 mt-2">UPI ID: <b id="payUpiLabel" class="text-white">aman.emulator@ybl</b></p>
+          <button onclick="copyUpi()" class="mt-2 px-3 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-[11px] text-cyan-300 border border-slate-600">Copy UPI ID</button>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-bold text-emerald-300 mb-2">STEP 2: SUBMIT 12-DIGIT UTR ID</p>
+            <input id="utrInput" type="text" placeholder="Example: 418932408912" class="w-full px-3 py-2.5 rounded-lg bg-slate-950 border border-slate-700 text-sm focus:border-emerald-400 outline-none" />
+            <button onclick="submitUtr()" class="w-full mt-3 py-2.5 rounded-lg neon-btn text-xs">SUBMIT UTR &amp; REQUEST APPROVAL</button>
+            <div id="utrMsg" class="mt-2 text-[11px] text-emerald-400"></div>
+            <p id="payNoteLabel" class="mt-3 text-[11px] text-slate-400">Pay via PhonePe / GPay / Paytm and submit your UTR ID. Admin will set your exact access time and expiry date.</p>
+          </div>
+          <button onclick="logout()" class="mt-4 w-full py-2 rounded-lg bg-slate-800 text-xs text-slate-300">Back to Login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN GAMING HUB -->
+  <div id="hubView" class="min-h-screen flex flex-col hidden-view">
+    <header class="glass px-4 py-3 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-20">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-lg font-extrabold bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">AMAN PC EMULATOR</span>
+        <span id="roleBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">USER</span>
+        <span id="planBadge" class="hidden-view text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/40">PLAN</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="hubAdminBtn" onclick="openAdminPanel()" class="hidden-view relative px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 text-xs font-bold">
+          Admin Panel
+          <span id="pendingBadge" class="hidden-view absolute -top-2 -right-2 bg-rose-500 text-white text-[10px] px-1.5 rounded-full">0</span>
+        </button>
+        <button onclick="logout()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs border border-slate-700">Logout</button>
+      </div>
+    </header>
+
+    <main class="max-w-5xl w-full mx-auto p-4 flex-1">
+      <div class="grid md:grid-cols-2 gap-5 mt-2">
+        <!-- BGMI Card -->
+        <div class="glass rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">90 FPS ULTRA HD</span>
+              <select id="inst-bgmi" class="bg-slate-900 border border-slate-700 text-xs rounded px-2 py-1">
+                <option>Main Instance</option>
+                <option>Clone Instance</option>
+              </select>
+            </div>
+            <h2 class="text-xl font-extrabold">BGMI / PUBG Mobile</h2>
+            <p class="text-xs text-slate-400 mt-1">Full-screen PC keymap layout with WASD, Shift, Space, LMB/RMB.</p>
+          </div>
+          <div class="mt-5 flex gap-2">
+            <button onclick="launchGame('BGMI / PUBG Mobile', 90)" class="flex-1 py-2.5 rounded-lg neon-btn text-xs">PLAY NOW (PC MODE)</button>
+            <a href="https://play.google.com/store/apps/details?id=com.pubg.imobile" target="_blank" class="px-3 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-xs">Play Store</a>
+          </div>
+        </div>
+
+        <!-- Free Fire MAX Card -->
+        <div class="glass rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">120 FPS MAX</span>
+              <select id="inst-ff" class="bg-slate-900 border border-slate-700 text-xs rounded px-2 py-1">
+                <option>Main Instance</option>
+                <option>Clone Instance</option>
+              </select>
+            </div>
+            <h2 class="text-xl font-extrabold">Free Fire MAX</h2>
+            <p class="text-xs text-slate-400 mt-1">Low-latency landscape PC layout with instant auto-fullscreen.</p>
+          </div>
+          <div class="mt-5 flex gap-2">
+            <button onclick="launchGame('Free Fire MAX', 120)" class="flex-1 py-2.5 rounded-lg neon-btn text-xs">PLAY NOW (PC MODE)</button>
+            <a href="https://play.google.com/store/apps/details?id=com.dts.freefiremax" target="_blank" class="px-3 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-xs">Play Store</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- TRUE CLEAN FULLSCREEN PC GAMEPLAY VIEW -->
+  <div id="gameView" class="fixed inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-black z-40 hidden-view overflow-hidden">
+    <div id="pcWatermark" class="absolute top-3 left-3 text-[11px] font-mono text-emerald-400/90 bg-black/40 px-2.5 py-1 rounded border border-white/10">
+      AMAN PC EMULATOR • <span id="wmGame">BGMI</span> • <span id="wmFps">90</span> FPS • PING: 24ms
+    </div>
+
+    <button onclick="toggleGameMenu()" class="absolute top-3 right-3 z-50 px-3 py-1.5 rounded-full bg-black/60 text-white text-xs border border-white/25 backdrop-blur">
+      ⚙ Controls / Exit
+    </button>
+
+    <div id="gameMenu" class="hidden-view absolute top-12 right-3 z-50 w-56 glass rounded-xl p-3 space-y-2.5 text-xs">
+      <label class="flex items-center justify-between">
+        <span>Show Keymap</span>
+        <input id="chkKeymap" type="checkbox" checked onchange="toggleKeymap()" />
+      </label>
+      <label class="flex items-center justify-between">
+        <span>PC Watermark</span>
+        <input id="chkWm" type="checkbox" checked onchange="document.getElementById('pcWatermark').style.display=this.checked?'block':'none'" />
+      </label>
+      <label class="flex items-center justify-between">
+        <span>Force Landscape</span>
+        <input id="chkForceLand" type="checkbox" onchange="toggleForceLandscape()" />
+      </label>
+      <div>
+        <span>Keymap Opacity</span>
+        <input type="range" min="0.2" max="1" step="0.1" value="0.8" oninput="document.getElementById('keymapLayer').style.opacity=this.value" class="w-full" />
+      </div>
+      <button onclick="exitGame()" class="w-full py-2 rounded-lg bg-rose-500/80 hover:bg-rose-500 text-white font-bold">Exit to Hub</button>
+    </div>
+
+    <div class="w-full h-full flex items-center justify-center text-center pointer-events-none select-none">
+      <div>
+        <div class="text-cyan-400/20 text-5xl font-black tracking-widest">PC EMULATOR</div>
+        <div class="text-slate-500 text-xs mt-1">Fullscreen Landscape Mode Active</div>
+      </div>
+    </div>
+
+    <div id="keymapLayer" class="absolute inset-0 pointer-events-none" style="opacity:0.8;">
+      <div class="absolute bottom-8 left-10 grid grid-cols-3 gap-1.5 pointer-events-auto">
+        <div></div><button class="keymap-btn w-12 h-12 rounded-lg">W</button><div></div>
+        <button class="keymap-btn w-12 h-12 rounded-lg">A</button>
+        <button class="keymap-btn w-12 h-12 rounded-lg">S</button>
+        <button class="keymap-btn w-12 h-12 rounded-lg">D</button>
+      </div>
+      <div class="absolute bottom-8 left-56 flex gap-2 pointer-events-auto">
+        <button class="keymap-btn px-3 h-10 rounded-lg text-xs">Shift</button>
+        <button class="keymap-btn px-4 h-10 rounded-lg text-xs">SPACE</button>
+      </div>
+      <div class="absolute bottom-8 right-10 flex items-end gap-3 pointer-events-auto">
+        <button class="keymap-btn w-12 h-12 rounded-full text-xs">R</button>
+        <button class="keymap-btn w-12 h-12 rounded-full text-xs">C</button>
+        <button class="keymap-btn w-16 h-16 rounded-full text-xs border-cyan-400">LMB</button>
+        <button class="keymap-btn w-14 h-14 rounded-full text-xs mb-10">RMB</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN CONTROL PANEL MODAL -->
+  <div id="adminModal" class="fixed inset-0 bg-black/80 z-50 hidden-view flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl glass rounded-2xl p-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-extrabold text-emerald-400">ADMIN CONTROL PANEL</h2>
+        <button onclick="closeAdminPanel()" class="px-3 py-1 rounded-lg bg-slate-800 text-xs">Close</button>
+      </div>
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-900 p-1 rounded-lg mb-4 text-xs font-bold">
+        <button onclick="switchAdminTab('users')" id="atab-users" class="py-2 rounded bg-emerald-500/20 text-emerald-300">USERS &amp; PLANS</button>
+        <button onclick="switchAdminTab('qr')" id="atab-qr" class="py-2 rounded text-slate-400">PAYMENT QR</button>
+        <button onclick="switchAdminTab('me')" id="atab-me" class="py-2 rounded text-slate-400">MY ADMIN</button>
+      </div>
+
+      <div id="apanel-users" class="space-y-2 text-xs"></div>
+
+      <div id="apanel-qr" class="space-y-3 hidden-view text-xs">
+        <div>
+          <label class="text-slate-400">UPI ID</label>
+          <input id="cfg-upi" type="text" class="w-full mt-1 px-3 py-2 rounded bg-slate-900 border border-slate-700" />
+        </div>
+        <div>
+          <label class="text-slate-400">Fee Amount (₹)</label>
+          <input id="cfg-fee" type="number" class="w-full mt-1 px-3 py-2 rounded bg-slate-900 border border-slate-700" />
+        </div>
+        <div>
+          <label class="text-slate-400">Custom QR Image (Upload from Phone)</label>
+          <input id="cfg-qrfile" type="file" accept="image/*" class="w-full mt-1 text-slate-300" onchange="handleQrUpload(event)" />
+        </div>
+        <div>
+          <label class="text-slate-400">Payment Note</label>
+          <input id="cfg-note" type="text" class="w-full mt-1 px-3 py-2 rounded bg-slate-900 border border-slate-700" />
+        </div>
+        <div>
+          <label class="text-slate-400">App Announcement</label>
+          <input id="cfg-ann" type="text" class="w-full mt-1 px-3 py-2 rounded bg-slate-900 border border-slate-700" />
+        </div>
+        <button onclick="savePaymentConfig()" class="w-full py-2.5 rounded-lg neon-btn">SAVE SETTINGS</button>
+      </div>
+
+      <div id="apanel-me" class="space-y-3 hidden-view text-xs">
+        <div>
+          <label class="text-slate-400">Admin Name</label>
+          <input id="adm-name" type="text" class="w-full mt-1 px-3 py-2 rounded bg-slate-900 border border-slate-700" />
+        </div>
+        <div>
+          <label class="text-slate-400">Admin Gmail / Mobile</label>
+          <input id="adm-id" type="text" class="w-full mt-1 px-3 py-2 rounded bg-slate-900 border border-slate-700" />
+        </div>
+        <div>
+          <label class="text-slate-400">New Admin PIN / Password</label>
+          <input id="adm-pin" type="text" class="w-full mt-1 px-3 py-2 rounded bg-slate-900 border border-slate-700" />
+        </div>
+        <button onclick="saveAdminCreds()" class="w-full py-2.5 rounded-lg neon-btn">UPDATE ADMIN ACCOUNT</butto
