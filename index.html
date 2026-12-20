@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Aman PC Emulator v5.3</title>
+  <title>Aman PC Emulator v5.4</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#050814" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -166,7 +166,7 @@
           </svg>
         </div>
         <h1 class="text-2xl font-black tracking-wide bg-gradient-to-r from-cyan-300 via-teal-300 to-emerald-300 bg-clip-text text-transparent">
-          AMAN PC EMULATOR <span class="text-[11px] font-semibold text-slate-400">v5.3</span>
+          AMAN PC EMULATOR <span class="text-[11px] font-semibold text-slate-400">v5.4</span>
         </h1>
         <p id="announcementText" class="text-xs text-cyan-300/90 mt-1">Verified Safe • Auto-Landscape PC Keymapping Hub</p>
       </div>
@@ -286,8 +286,8 @@
       </div>
     </header>
 
-    <main class="max-w-5xl w-full mx-auto p-4 flex-1">
-      <div class="grid md:grid-cols-2 gap-5 mt-3">
+    <main class="max-w-6xl w-full mx-auto p-4 flex-1">
+      <div class="grid md:grid-cols-3 gap-5 mt-3">
         <!-- BGMI Card -->
         <div class="glass rounded-2xl p-5 flex flex-col justify-between">
           <div>
@@ -302,7 +302,7 @@
             <p class="text-xs text-slate-400 mt-1">Full-screen PC keymap layout with WASD, Shift, Space, LMB/RMB.</p>
           </div>
           <div class="mt-5 flex gap-2">
-            <button type="button" onclick="launchGame('BGMI / PUBG Mobile', 90)" class="flex-1 py-2.5 rounded-xl neon-btn text-xs">PLAY NOW (PC MODE)</button>
+            <button type="button" onclick="launchGame('BGMI / PUBG Mobile', 90)" class="flex-1 py-2.5 rounded-xl neon-btn text-xs">PLAY NOW</button>
             <a href="https://play.google.com/store/apps/details?id=com.pubg.imobile" target="_blank" class="px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs">Play Store</a>
           </div>
         </div>
@@ -312,7 +312,7 @@
           <div>
             <div class="flex items-center justify-between mb-2">
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">120 FPS MAX</span>
-              <select id="inst-ff" class="bg-slate-900 border border-slate-700 text-xs rounded-lg px-2 py-1">
+              <select id="inst-ffmax" class="bg-slate-900 border border-slate-700 text-xs rounded-lg px-2 py-1">
                 <option>Main Instance</option>
                 <option>Clone Instance</option>
               </select>
@@ -321,8 +321,27 @@
             <p class="text-xs text-slate-400 mt-1">Low-latency landscape PC layout with instant auto-fullscreen.</p>
           </div>
           <div class="mt-5 flex gap-2">
-            <button type="button" onclick="launchGame('Free Fire MAX', 120)" class="flex-1 py-2.5 rounded-xl neon-btn text-xs">PLAY NOW (PC MODE)</button>
+            <button type="button" onclick="launchGame('Free Fire MAX', 120)" class="flex-1 py-2.5 rounded-xl neon-btn text-xs">PLAY NOW</button>
             <a href="https://play.google.com/store/apps/details?id=com.dts.freefiremax" target="_blank" class="px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs">Play Store</a>
+          </div>
+        </div>
+
+        <!-- Free Fire India Card -->
+        <div class="glass rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">90 FPS INDIA</span>
+              <select id="inst-ffin" class="bg-slate-900 border border-slate-700 text-xs rounded-lg px-2 py-1">
+                <option>Main Instance</option>
+                <option>Clone Instance</option>
+              </select>
+            </div>
+            <h2 class="text-xl font-extrabold">Free Fire India</h2>
+            <p class="text-xs text-slate-400 mt-1">PC-style keymapping hub optimized for Free Fire India.</p>
+          </div>
+          <div class="mt-5 flex gap-2">
+            <button type="button" onclick="launchGame('Free Fire India', 90)" class="flex-1 py-2.5 rounded-xl neon-btn text-xs">PLAY NOW</button>
+            <a href="https://play.google.com/store/apps/details?id=com.garena.game.ffi" target="_blank" class="px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs">Play Store</a>
           </div>
         </div>
       </div>
@@ -480,7 +499,7 @@
   </div>
 
   <script>
-    var DB_KEY = 'aman_pc_emu_v53';
+    var DB_KEY = 'aman_pc_emu_v54';
     var defaultDB = {
       users: [],
       admin: { name: 'Aman', id: 'amanrajtstijs@gmail.com', pin: 'Aman@2026#' },
