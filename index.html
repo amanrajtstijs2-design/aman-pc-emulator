@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Aman PC Emulator v5.1</title>
+  <title>Aman PC Emulator v5.2</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#050814" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -171,19 +171,19 @@
           </svg>
         </div>
         <h1 class="text-2xl font-black tracking-wide bg-gradient-to-r from-cyan-300 via-teal-300 to-emerald-300 bg-clip-text text-transparent">
-          AMAN PC EMULATOR <span class="text-[11px] font-semibold text-slate-400">v5.1</span>
+          AMAN PC EMULATOR <span class="text-[11px] font-semibold text-slate-400">v5.2</span>
         </h1>
         <p id="announcementText" class="text-xs text-cyan-300/90 mt-1">Verified Safe • Auto-Landscape PC Keymapping Hub</p>
       </div>
 
-      <!-- 3 Prominent Tabs (z-20 + JS event listeners) -->
+      <!-- 3 Prominent Tabs -->
       <div class="relative z-20 grid grid-cols-3 gap-1.5 bg-slate-950/80 p-1.5 rounded-2xl border border-slate-800 mb-5">
         <button type="button" id="tab-signin" class="tab-btn tab-active py-2.5 text-[11px] font-extrabold rounded-xl">SIGN IN</button>
         <button type="button" id="tab-signup" class="tab-btn tab-inactive py-2.5 text-[11px] font-extrabold rounded-xl">CREATE</button>
         <button type="button" id="tab-admin" class="tab-btn tab-inactive py-2.5 text-[11px] font-extrabold rounded-xl">ADMIN</button>
       </div>
 
-      <!-- Sign In Form -->
+      <!-- Sign In Form (No Guest Mode) -->
       <form id="form-signin" class="space-y-3.5 form-anim">
         <div>
           <label class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Gmail or Mobile Number</label>
@@ -194,9 +194,9 @@
           <input id="si-pass" required type="password" placeholder="Enter password" class="cyber-input w-full mt-1.5 px-3.5 py-3 rounded-xl text-sm text-white" />
         </div>
         <button type="submit" class="w-full py-3 rounded-xl neon-btn text-sm">SIGN IN &amp; LAUNCH EMULATOR</button>
-        <button type="button" id="btn-guest" class="w-full py-2 text-xs font-semibold text-slate-400 hover:text-cyan-300 transition">
-          Continue as Guest (Preview Mode)
-        </button>
+        <p class="text-center text-[11px] text-slate-400 pt-1">
+          New user? Tap <b class="text-cyan-300">CREATE</b> tab above to register &amp; activate plan.
+        </p>
       </form>
 
       <!-- Create Account Form -->
@@ -486,7 +486,7 @@
   </div>
 
   <script>
-    var DB_KEY = 'aman_pc_emu_v51';
+    var DB_KEY = 'aman_pc_emu_v52';
     var defaultDB = {
       users: [],
       admin: { name: 'Aman', id: 'admin@gmail.com', pin: '1234' },
@@ -614,12 +614,6 @@
       } else {
         document.getElementById('authMsg').innerText = 'Wrong Admin PIN!';
       }
-    }
-
-    function enterGuest() {
-      db.session = { role: 'guest' };
-      saveDB(db);
-      openHub('Guest', false, 'PREVIEW');
     }
 
     function openPendingView(user, isExpired) {
@@ -865,7 +859,6 @@
     document.getElementById('form-signin').addEventListener('submit', handleSignIn);
     document.getElementById('form-signup').addEventListener('submit', handleSignUp);
     document.getElementById('form-admin').addEventListener('submit', handleAdminLogin);
-    document.getElementById('btn-guest').addEventListener('click', enterGuest);
   </script>
 </body>
 </html>
